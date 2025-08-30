@@ -1,0 +1,48 @@
+﻿@model IEnumerable<CSharp_Lab_13.Models.Course>
+@using CSharp_Lab_13.Models
+
+<h1>Courses</h1>
+
+<a href="@Url.Action("Create", "Courses")" class="btn btn-success">Create New Course</a>
+
+<form method="get">
+    <select name="category" class="form-control">
+        <option value="">All Categories</option>
+  @*       @foreach (var category in Enum.GetValues(typeof(CourseCategory)).Cast<CourseCategory>())
+        {
+            <option value="@category">@category</option>
+        } *@
+    </select>
+    <button type="submit" class="btn btn-primary">Filter</button>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Is Active</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var course in Model)
+        {
+            <tr>
+                <td>@course.Id</td>
+                <td>@course.Name</td>
+                <td>@course.Category</td>
+                <td>@course.StartDate</td>
+                <td>@course.EndDate</td>
+                <td>@course.IsActive</td>
+                <td>
+                    <a href="@Url.Action("Edit", "Courses", new { id = course.Id })">Edit</a> |
+                    <a href="@Url.Action("Delete", "Courses", new { id = course.Id })">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

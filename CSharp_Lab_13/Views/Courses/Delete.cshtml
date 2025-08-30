@@ -1,0 +1,16 @@
+﻿@model CSharp_Lab_13.Models.Course
+
+@{
+    ViewData["Title"] = "Delete Course";
+}
+
+<h1>Delete Course</h1>
+
+<p>Are you sure you want to delete the course "<strong>@Model.Name</strong>"?</p>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="@Url.Action("Index", "Courses")" class="btn btn-secondary">Cancel</a>
+</form>

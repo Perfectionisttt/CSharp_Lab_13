@@ -1,0 +1,32 @@
+﻿@model IEnumerable<CSharp_Lab_13.Models.Course>
+
+<h1>Courses</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Instructor</th>
+            <th>Category</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var course in Model)
+    {
+        <tr>
+            <td>@course.Name</td>
+            <td>@course.Instructor.FirstName @course.Instructor.LastName</td>
+            <td>@course.Category</td>
+            <td>@course.StartDate.ToShortDateString()</td>
+            <td>@course.EndDate.ToShortDateString()</td>
+            <td>
+                <a href="@Url.Action("Details", new { id = course.Id })">Details</a> |
+                <a href="@Url.Action("Update", new { id = course.Id })">Edit</a> |
+                <a href="@Url.Action("Delete", new { id = course.Id })">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
